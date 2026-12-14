@@ -1,0 +1,16 @@
+{
+  "name": "AFAQuizz — le quiz de danse des petits et des grands",
+  "short_name": "AFAQuizz",
+  "description": "Un quiz de danse classique joyeux, pour les enfants et les grands, avec des défis entre amis.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff5f8",
+  "theme_color": "#d6336c",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
