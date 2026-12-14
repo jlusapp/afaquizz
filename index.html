@@ -267,7 +267,7 @@ addEventListener('scroll',onScroll,{passive:true});
 function qBody(q){let h='';if(q.img)h+=`<figure class="frame"><img src="${IMG(q.img)}" alt="Œuvre illustrant la question"><figcaption>Image : <a href="${PAGE(q.img)}" target="_blank" rel="noopener">Wikimedia Commons</a> · domaine public</figcaption></figure>`;
   if(q.feet)h+=`<div class="paper">${feetSVG(q.feet)}</div>`;return h}
 /* ---------- vue Jouer ---------- */
-const LVD=['','Des questions toutes simples, avec des images. Un grand peut les lire à voix haute 🔊.','Les premiers pas, les ballets de Noël et les métiers du spectacle.','Les positions, les grands ballets et les premiers termes de danse.','Les pas, les compositeurs, les Ballets russes et l’Opéra de Paris.','Pas techniques, créations rares et histoire du ballet.','Pour les vrais experts : créateurs des rôles, notations, reconstitutions, méthodes. Bonne chance !'];
+const LVD=['','Des questions toutes simples, avec des images. Un grand peut aider à les lire.','Les premiers pas, les ballets de Noël et les métiers du spectacle.','Les positions, les grands ballets et les premiers termes de danse.','Les pas, les compositeurs, les Ballets russes et l’Opéra de Paris.','Pas techniques, créations rares et histoire du ballet.','Pour les vrais experts : créateurs des rôles, notations, reconstitutions, méthodes. Bonne chance !'];
 const DANCER=`<svg class="art" viewBox="0 0 200 170" aria-hidden="true"><g fill="#fff" opacity=".25"><circle cx="30" cy="30" r="5"/><circle cx="170" cy="40" r="4"/><circle cx="150" cy="140" r="6"/></g><text x="22" y="60" font-size="22">✨</text><text x="150" y="30" font-size="18">⭐</text><text x="160" y="110" font-size="20">💖</text><g transform="translate(100 18)"><path d="M-30 -2 Q0 -34 30 -2" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="0" cy="8" r="13" fill="#ffe0cf"/><circle cx="0" cy="-8" r="7" fill="#7a3b2e"/><circle cx="-4" cy="8" r="1.8" fill="#3a2340"/><circle cx="4" cy="8" r="1.8" fill="#3a2340"/><path d="M-4 13 Q0 16 4 13" stroke="#d6336c" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="-8" cy="12" r="2.6" fill="#ff9fbf" opacity=".8"/><circle cx="8" cy="12" r="2.6" fill="#ff9fbf" opacity=".8"/><path d="M-9 22 L9 22 L7 48 L-7 48Z" fill="#ffc9de"/><ellipse cx="0" cy="52" rx="44" ry="11" fill="#fff"/><ellipse cx="0" cy="49" rx="38" ry="8" fill="#ffe3ee"/><path d="M-4 58 L-3 104 M4 58 L2 104" stroke="#ffe0cf" stroke-width="5" stroke-linecap="round"/><path d="M-6 104 L-1 104 M0 104 L5 104" stroke="#ff8fb8" stroke-width="5" stroke-linecap="round"/></g></svg>`;
 
 function vJouer(){const s=S.set,dd=S.daily[today()],live=S.defis.filter(d=>dStatus(d).k==='live');
@@ -292,13 +292,13 @@ function vJouer(){const s=S.set,dd=S.daily[today()],live=S.defis.filter(d=>dStat
 let QZ=null;const LIM=20000;
 function startQuiz(cfg,ctx,qs){qs=qs||genQuiz(cfg);if(!qs.length){toast('Aucune question à jouer');return}QZ={cfg,ctx:ctx||{},qs,i:0,score:0,ok:0,tot:0,res:[],chrono:!!cfg.chrono,ans:null,t0:0,tm:null};$('#quiz').hidden=false;document.body.style.overflow='hidden';drawQ()}
 function drawQ(){const q=QZ.qs[QZ.i],n=QZ.qs.length;clearInterval(QZ.tm);QZ.ans=null;QZ.t0=performance.now();const long=q.o.some(o=>o.length>14),kid=q.l<=1;
-  $('#quiz').innerHTML=`<div class="qtop"><button class="qx" data-act="qquit" aria-label="Quitter">×</button>${canSpeak()?'<button class="qspk" data-act="speak" aria-label="Écouter la question">🔊</button>':''}<div class="qprog"><i style="width:${QZ.i/n*100}%"></i></div><b class="qsc num">${QZ.score}</b></div>
+  $('#quiz').innerHTML=`<div class="qtop"><button class="qx" data-act="qquit" aria-label="Quitter">×</button><div class="qprog"><i style="width:${QZ.i/n*100}%"></i></div><b class="qsc num">${QZ.score}</b></div>
   <div class="qstage"><div class="qmeta"><span>Question ${QZ.i+1}/${n}</span><span>${esc(TYPES[q.k])} · ${LV[q.l]||''}</span></div>
   ${qBody(q)}<h2 class="qq">${col(q.q)}</h2>
   ${QZ.chrono?'<div class="tbar" id="tbar"><i style="width:100%"></i></div>':''}
   <div class="opts ${long&&!kid?'long':''} ${kid?'kid':''}">${q.o.map((o,j)=>`<button class="opt" data-act="ans" data-i="${j}">${kid&&PIC(o)?`<span class="pi" aria-hidden="true">${PIC(o)[1]}</span><span class="pl">${esc(PIC(o)[2])}</span>`:(/^\p{Extended_Pictographic}/u.test(o)?'':`<span class="em" aria-hidden="true">${['🌸','🦋','🍀','⭐'][j]}</span>`)+col(o)}</button>`).join('')}</div>
   <div id="after"></div></div>`;
-  $('#quiz').scrollTop=0;if(q.l<=1&&canSpeak()&&S.voice!==false)setTimeout(()=>speakQ(q),350);if(QZ.chrono)QZ.tm=setInterval(tick,100)}
+  $('#quiz').scrollTop=0;if(QZ.chrono)QZ.tm=setInterval(tick,100)}
 function tick(){if(!QZ||QZ.ans!=null)return;const el=performance.now()-QZ.t0,p=Math.max(0,1-el/LIM),b=$('#tbar');if(b){b.firstChild.style.width=p*100+'%';b.classList.toggle('low',p<.25)}if(el>=LIM)answer(-1)}
 const qKey=q=>q.id||(q.k+'|'+q.q+'|'+(q.h?q.h.map(s=>s.join(',')).join('/'):'')+'|'+(q.combo?JSON.stringify(q.combo):''));
 function answer(j){if(!QZ||QZ.ans!=null)return;const q=QZ.qs[QZ.i];clearInterval(QZ.tm);
@@ -308,7 +308,6 @@ function answer(j){if(!QZ||QZ.ans!=null)return;const q=QZ.qs[QZ.i];clearInterval
   if(q.id){const d=S.done[q.id]=S.done[q.id]||{n:0,ok:0};d.n++;if(ok)d.ok++}
   const key=qKey(q);S.miss=S.miss.filter(m=>qKey(m.q)!==key);if(!ok)S.miss.unshift({q,ts:Date.now()});S.miss=S.miss.slice(0,100);
   if(ok)confetti();
-  if(q.l<=2&&canSpeak()&&S.voice!==false)say(ok?'Bravo !':'La bonne réponse est : '+clean(q.o[q.ans]));
   document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;b.classList.add(k===q.ans?'ok':k===j?'ko':'dim')});
   $('.qsc').textContent=QZ.score;$('.qprog i').style.width=((QZ.i+1)/QZ.qs.length*100)+'%';
   const last=QZ.i===QZ.qs.length-1;
@@ -316,11 +315,8 @@ function answer(j){if(!QZ||QZ.ans!=null)return;const q=QZ.qs[QZ.i];clearInterval
   setTimeout(()=>{const a=$('#after');if(a)a.scrollIntoView({behavior:'smooth',block:'nearest'})},80)}
 function confetti(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='confetti';const E=['🩰','⭐','💖','✨','🌸','🎀'];for(let i=0;i<(n||14);i++){const e=document.createElement('i');e.textContent=E[i%E.length];e.style.left=Math.random()*100+'%';e.style.animationDelay=Math.random()*.4+'s';c.appendChild(e)}document.body.appendChild(c);setTimeout(()=>c.remove(),2200)}
 const PIC=o=>String(o).match(/^((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D\p{Extended_Pictographic})*)\s+(.*)$/u);
-const canSpeak=()=>'speechSynthesis' in window;
 const clean=t=>String(t).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,'').replace(/\s+/g,' ').trim();
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-function speakQ(q){say(clean(q.q)+' . '+q.o.map((o,j)=>clean(o)).join(' ? ou ')+' ?')}
-function nextQ(){try{speechSynthesis.cancel()}catch(e){}QZ.i++;if(QZ.i<QZ.qs.length)drawQ();else finish()}
+function nextQ(){QZ.i++;if(QZ.i<QZ.qs.length)drawQ();else finish()}
 function finish(abandon){const z=QZ,n=z.qs.length;clearInterval(z.tm);
   const g={d:today(),ts:Date.now(),lvl:z.cfg.lvl,n:z.res.length?n:0,ok:z.ok,score:z.score,time:Math.round(z.tot),chrono:z.chrono,r:z.res.map(x=>[x.k,x.ok,x.id||'',x.l||1])};g.n=n;
   if(z.ctx.defi)g.defi=z.ctx.defi;if(z.ctx.daily)g.daily=1;if(z.ctx.review)g.review=1;if(abandon)g.ab=1;
@@ -337,7 +333,7 @@ function finish(abandon){const z=QZ,n=z.qs.length;clearInterval(z.tm);
   <div class="acts" style="margin-top:6px">${dd?`<button class="btn gold w" data-act="qdefi" data-code="${dd.code}">Voir le podium</button>`:''}${z.ctx.defi||z.ctx.daily?'':'<button class="btn w" data-act="replay">Rejouer</button>'}${S.miss.length&&!z.ctx.review?`<button class="btn t w" data-act="review">Revoir mes erreurs (${S.miss.length})</button>`:''}<button class="btn t w" data-act="sharescore">Partager mon score</button><button class="btn t w" data-act="qclose">Terminer</button></div></div>`;
   if(z.ok/n>=.6)confetti(30);
   $('#quiz').scrollTop=0}
-function closeQuiz(){try{speechSynthesis.cancel()}catch(e){}clearInterval(QZ&&QZ.tm);QZ=null;$('#quiz').hidden=true;$('#quiz').innerHTML='';document.body.style.overflow='';render()}
+function closeQuiz(){clearInterval(QZ&&QZ.tm);QZ=null;$('#quiz').hidden=true;$('#quiz').innerHTML='';document.body.style.overflow='';render()}
 function startReview(){if(!S.miss.length){toast('Aucune erreur à revoir, bravo !');return}const r=rng(Date.now()&0xffffffff);const qs=S.miss.slice(0,10).map(m=>{const q=JSON.parse(JSON.stringify(m.q));const right=q.o[q.ans];q.o=shuf(q.o,r);q.ans=q.o.indexOf(right);return q});startQuiz({seed:1,lvl:S.set.lvl,n:qs.length,chrono:false},{review:1},qs)}
 /* ---------- à revoir ---------- */
 function vRevoir(){const L=S.miss;
@@ -348,7 +344,7 @@ function vRevoir(){const L=S.miss;
 function missSheet(i){const q=S.miss[i].q;openSheet(`<div class="grab"></div><div class="sh"><span></span><b>${esc(TYPES[q.k])}</b><button class="lnk b" data-act="close">OK</button></div><div class="felt" style="border-radius:16px;padding:14px;display:grid;gap:12px">${qBody(q)}<h2 class="qq" style="font-size:19px">${col(q.q)}</h2></div><div class="group" style="margin-top:14px"><div class="cell" style="display:block"><b>Réponse : ${col(q.o[q.ans])}</b><span class="sub" style="margin-top:6px;font-size:15px;line-height:1.45">${col(q.x)}</span></div></div>`)}
 /* ---------- progrès ---------- */
 function vProgres(){const H=S.history.filter(h=>!h.ab),N=H.length;
-  const dataSec=`<p class="sec">Données</p><div class="group"><label class="cell"><span class="sp">Pseudo pour les défis</span><input class="rin" data-act="pseudo" value="${esc(S.pseudo||'')}" placeholder="Ton pseudo" maxlength="24"></label>${isStandalone()?'':`<button class="cell" data-act="install"><span class="sp">Installer l’app sur l’écran d’accueil</span><span class="chev"></span></button>`}<label class="cell"><span class="sp">Lire les questions à voix haute<span class="sub">Automatique pour les 4-6 ans ; le bouton 🔊 marche à tout âge.</span></span><input type="checkbox" class="switch" data-act="voice" ${S.voice===false?'':'checked'}></label><label class="cell"><span class="sp">Statistiques anonymes<span class="sub">Aide à améliorer l’app : nombre de parties, réussite, plateforme. Aucune donnée personnelle.</span></span><input type="checkbox" class="switch" data-act="stats" ${S.noStats?'':'checked'}></label><button class="cell" data-act="reset" style="color:var(--bad)">Effacer mes scores</button></div>`;
+  const dataSec=`<p class="sec">Données</p><div class="group"><label class="cell"><span class="sp">Pseudo pour les défis</span><input class="rin" data-act="pseudo" value="${esc(S.pseudo||'')}" placeholder="Ton pseudo" maxlength="24"></label>${isStandalone()?'':`<button class="cell" data-act="install"><span class="sp">Installer l’app sur l’écran d’accueil</span><span class="chev"></span></button>`}<label class="cell"><span class="sp">Statistiques anonymes<span class="sub">Aide à améliorer l’app : nombre de parties, réussite, plateforme. Aucune donnée personnelle.</span></span><input type="checkbox" class="switch" data-act="stats" ${S.noStats?'':'checked'}></label><button class="cell" data-act="reset" style="color:var(--bad)">Effacer mes scores</button></div>`;
   if(!N)return lt('Progrès','')+`<div class="group"><div class="empty"><h2>Aucune partie pour l’instant</h2><p>Lance ta première partie : ta réussite par thème et ton historique apparaîtront ici.</p><button class="btn" data-act="play">Jouer</button></div></div>`+dataSec;
   const all=H.flatMap(h=>h.r||[]),okp=all.length?Math.round(all.filter(x=>x[1]).length/all.length*100):0,best=Math.max(...H.map(h=>h.score));
   const byT=TYPEK.map(k=>{const l=all.filter(x=>x[0]===k);return{k,n:l.length,p:l.length?l.filter(x=>x[1]).length/l.length:0}});
@@ -520,7 +516,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
   else if(a==='settype'){const s=S.set.types;if(s.includes(v)){if(s.length===1){toast('Garde au moins un thème');return}S.set.types=s.filter(x=>x!==v)}else S.set.types=TYPEK.filter(x=>s.includes(x)||x===v);save();render()}
   else if(a==='ans')answer(+t.dataset.i);
   else if(a==='next')nextQ();
-  else if(a==='speak'){if(QZ)speakQ(QZ.qs[QZ.i])}
   else if(a==='firstage'){S.set.lvl=+v;S.ageSet=1;save();closeSheet();render()}
   else if(a==='qquit'){if(!QZ||!QZ.res.length){closeQuiz();return}const keep=QZ.ctx.defi||QZ.ctx.daily;actionSheet('Quitter la partie ?',QZ.ctx.defi?'Ton score actuel sera envoyé au défi : tu ne pourras pas rejouer.':QZ.ctx.daily?'Ton score actuel comptera pour le quiz du jour.':'Ta progression dans cette partie sera perdue (tes erreurs restent à revoir).',[{label:'Quitter',d:1,fn:()=>keep?finish():finish(true)}])}
   else if(a==='qclose')closeQuiz();
@@ -561,7 +556,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
 });
 document.addEventListener('change',e=>{const t=e.target,a=t.dataset&&t.dataset.act;if(!a)return;
   if(a==='setchrono')setS('chrono',t.checked);
-  else if(a==='voice'){S.voice=t.checked;save()}
   else if(a==='stats'){S.noStats=!t.checked;save();if(S.noStats){fb().then(({uid,fs})=>fs.collection(UCOL).doc(uid).delete()).catch(()=>{});toast('Statistiques désactivées')}else{reportUsage();toast('Merci !')}}
   else if(a==='pseudo'){S.pseudo=t.value.trim().slice(0,24);save();S.defis.forEach(d=>d.pushed=null);pushAll();toast('Pseudo enregistré')}
   else if(a==='dstart'){draft.name=$('#dname').value;draft.start=t.value;if(draft.end<draft.start)draft.end=draft.start;drawNew()}
