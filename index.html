@@ -556,7 +556,7 @@ const PRIV_FR=`<div class="pv">
 <div class="pvkid"><b>En bref 🩰</b>
 <ul><li>Tes scores restent sur ton téléphone.</li><li>Si tu joues à un défi, ton <b>surnom</b> et tes points sont partagés avec les joueurs du défi. N’utilise pas ton vrai nom.</li><li>Des statistiques sans ton nom aident à améliorer l’app. Tu peux les couper.</li><li>Pas de publicité, rien n’est vendu.</li><li>Tu peux tout effacer quand tu veux. Demande à un parent si tu as une question.</li></ul></div>
 <h3>Qui est responsable ?</h3>
-<p>Coralie BERQUE, pour l’AFA<br>39 rue de Babylone, 75007 Paris<br><a href="mailto:afadansedeparis@gmail.com">afadansedeparis@gmail.com</a></p>
+<p>Coralie BERQUE, pour l’AFA Danse de Paris<br>39 rue de Babylone, 75007 Paris<br><a href="mailto:afadansedeparis@gmail.com">afadansedeparis@gmail.com</a></p>
 <h3>Quelles données, et pourquoi ?</h3>
 <p><b>Sur ton téléphone uniquement</b> : tes parties, scores, réglages, ton surnom et la liste de tes défis. Ces données ne quittent pas l’appareil, sauf ce qui est décrit ci-dessous.</p>
 <p><b>Défis entre amis</b> (seulement si tu crées ou rejoins un défi) : ton surnom, ton score, ton nombre de bonnes réponses, ton temps et ton nombre de parties, rattachés à un identifiant anonyme créé au hasard. Ils servent à afficher le classement aux participants du défi, qui doivent connaître son code.</p>
@@ -577,7 +577,7 @@ const PRIV_EN=`<div class="pv">
 <div class="pvkid"><b>In short 🩰</b>
 <ul><li>Your scores stay on your phone.</li><li>If you play a challenge, your <b>nickname</b> and points are shared with the other players of that challenge. Don’t use your real name.</li><li>Statistics without your name help improve the app. You can turn them off.</li><li>No ads, nothing is sold.</li><li>You can delete everything whenever you like. Ask a parent if you have a question.</li></ul></div>
 <h3>Who is responsible?</h3>
-<p>Coralie BERQUE, for AFA<br>39 rue de Babylone, 75007 Paris, France<br><a href="mailto:afadansedeparis@gmail.com">afadansedeparis@gmail.com</a></p>
+<p>Coralie BERQUE, for AFA Danse de Paris<br>39 rue de Babylone, 75007 Paris, France<br><a href="mailto:afadansedeparis@gmail.com">afadansedeparis@gmail.com</a></p>
 <h3>What data, and why?</h3>
 <p><b>On your phone only</b>: your games, scores, settings, nickname and list of challenges. This data does not leave the device, except as described below.</p>
 <p><b>Challenges with friends</b> (only if you create or join a challenge): your nickname, score, number of correct answers, time and number of games, linked to a randomly created anonymous identifier. They are used to show the leaderboard to the challenge’s players, who need its code.</p>
@@ -662,7 +662,7 @@ function showArrow(ic,tx){if($('#iarrow'))return;const a=document.createElement(
 function drawQR(){const el=$('#qrbox');if(!el)return;const go=()=>{try{const q=qrcode(0,'M');q.addData(appUrl()+'#installer');q.make();el.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){el.innerHTML=("<span class=\"sub\">"+_t("QR indisponible")+"</span>")}};if(window.qrcode)return go();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=go;s.onerror=()=>{el.innerHTML=("<span class=\"sub\">"+_t("QR indisponible hors ligne")+"</span>")};document.head.appendChild(s)}
 async function copyTxt(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast(t)}}
 /* ---------- mise à jour ---------- */
-const BUILD='6013ba18469f';
+const BUILD='c52bb5821d4a';
 let lastChk=0;async function checkUpdate(){if(!(location.protocol==='https:'||location.hostname==='localhost')||QZ||$('#upd')||Date.now()-lastChk<15000)return;lastChk=Date.now();try{const r=await fetch('index.html',{cache:'no-cache'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([0-9a-f]{12})'/);if(m&&m[1]!==BUILD&&!$('#upd')){const d=document.createElement('div');d.id='upd';d.className='upd';d.innerHTML=("<span class=\"sp\"><b>"+_t("Nouvelle version disponible")+"</b><span class=\"sub\">"+_t("Recharge pour profiter des nouveautés.")+"</span></span><button class=\"btn\" data-act=\"reload\" style=\"min-height:40px;padding:0 16px\">"+_t("Recharger")+"</button><button class=\"x\" data-act=\"updx\" aria-label=\""+_t("Plus tard")+"\">×</button>");document.body.appendChild(d)}}catch(e){}}
 /* ---------- statistiques d'usage (anonymes) ---------- */
 let usageT=null;
