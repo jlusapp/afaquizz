@@ -459,10 +459,10 @@ function genBlind(cfg){const r=rng(cfg.seed),dv=(cfg.lvls&&cfg.lvls.length?cfg.l
     if(D>=3){const B=ITEMS.map((x,i)=>i).filter(i=>ITEMS[i].k==='mus'&&ITEMS[i].au===au&&ITEMS[i].l>=4&&!/compos/i.test(ITEMS[i].q)&&!/quel ballet|de quel ballet|quelle danse/i.test(ITEMS[i].q));if(B.length){const q=fromItem(B[Math.floor(r()*B.length)],r);q.q='⭐ '+_t((_t("Bonus")))+' · '+q.q;q.bd=D;set.push(q)}}
     set.forEach((q,f)=>{q.bt={r:j+1,R:pick.length,f:f+1,F:set.length};qs.push(q)})});
   return qs}
-function btSheet(){const b=S.bt=S.bt&&S.bt.v===2?S.bt:{v:2,lvls:[2],n:8};
+function btSheet(){const b=S.bt=S.bt&&S.bt.v===2?S.bt:{v:2,lvls:[2],n:8};if(b.lvls.length!==1)b.lvls=[Math.max(...b.lvls)];
   openSheet(`<div class="grab"></div><div class="sh"><button class="lnk" data-act="close">${_t((_t("Annuler")))}</button><b>🎧 Blind-test</b><span></span></div>
   <p class="sub" style="margin:0 6px 12px">${_t((_t("Écoute les extraits de ballets célèbres et trouve l’œuvre, le morceau, le compositeur… Plus c’est difficile, plus il y a de questions par extrait.")))}</p>
-  <p class="sec">${_t((_t("Difficulté (plusieurs possibles)")))}</p><div class="thg">${[1,2,3].map(l=>`<button class="${b.lvls.includes(l)?'on':''}" aria-pressed="${b.lvls.includes(l)}" data-act="btlvl" data-v="${l}"><i>${BDE[l]}</i>${_t(BD[l])}</button>`).join('')}</div>
+  <p class="sec">${_t((_t("Difficulté")))}</p><div class="thg">${[1,2,3].map(l=>`<button class="${b.lvls.includes(l)?'on':''}" aria-pressed="${b.lvls.includes(l)}" data-act="btlvl" data-v="${l}"><i>${BDE[l]}</i>${_t(BD[l])}</button>`).join('')}</div>
   <p class="sub" style="margin:8px 6px 0">${btDesc(Math.max(...b.lvls))}</p>
   <p class="sec">${_t((_t("Nombre d’extraits")))}</p><div class="seg">${[5,8,10].map(n=>`<button class="${b.n===n?'on':''}" aria-pressed="${b.n===n}" data-act="btn" data-v="${n}">${n} ${_t((_t("extraits")))}</button>`).join('')}</div>
   <button class="btn w" data-act="btgo" style="margin-top:18px">${_t((_t("C’est parti")))} 🎶</button>`)}
@@ -730,7 +730,7 @@ function showArrow(ic,tx){if($('#iarrow'))return;const a=document.createElement(
 function drawQR(){const el=$('#qrbox');if(!el)return;const go=()=>{try{const q=qrcode(0,'M');q.addData(appUrl()+'#installer');q.make();el.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){el.innerHTML=("<span class=\"sub\">"+_t("QR indisponible")+"</span>")}};if(window.qrcode)return go();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=go;s.onerror=()=>{el.innerHTML=("<span class=\"sub\">"+_t("QR indisponible hors ligne")+"</span>")};document.head.appendChild(s)}
 async function copyTxt(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast(t)}}
 /* ---------- mise à jour ---------- */
-const BUILD='79587e8a2bf9';
+const BUILD='438818cf27c6';
 let lastChk=0;async function checkUpdate(){if(!(location.protocol==='https:'||location.hostname==='localhost')||QZ||$('#upd')||Date.now()-lastChk<15000)return;lastChk=Date.now();try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([0-9a-f]{12})'/);if(m&&m[1]!==BUILD&&!$('#upd')){const d=document.createElement('div');d.id='upd';d.className='upd';d.innerHTML=("<span class=\"sp\"><b>"+_t("Nouvelle version disponible")+"</b><span class=\"sub\">"+_t("Recharge pour profiter des nouveautés.")+"</span></span><button class=\"btn\" data-act=\"reload\" style=\"min-height:40px;padding:0 16px\">"+_t("Recharger")+"</button><button class=\"x\" data-act=\"updx\" aria-label=\""+_t("Plus tard")+"\">×</button>");document.body.appendChild(d)}}catch(e){}}
 /* ---------- statistiques d'usage (anonymes) ---------- */
 let usageT=null;
@@ -796,7 +796,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
   else if(a==='ans')answer(+t.dataset.i);
   else if(a==='aplay')auPlay(v);
   else if(a==='blind')btSheet();
-  else if(a==='btlvl'){const b=S.bt,l=+v;b.lvls=b.lvls.includes(l)?b.lvls.filter(x=>x!==l):b.lvls.concat(l);if(!b.lvls.length)b.lvls=[l];b.lvls.sort();save();btSheet()}
+  else if(a==='btlvl'){S.bt.lvls=[+v];save();btSheet()}
   else if(a==='btn'){S.bt.n=+v;save();btSheet()}
   else if(a==='btgo')btGo();
   else if(a==='next')nextQ();
